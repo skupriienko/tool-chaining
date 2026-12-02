@@ -11,7 +11,7 @@ from .orchestrator import ToolChainOrchestrator
 VERSION = "1.0.0"
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
         prog="tool-chain",
         description="Universal Meta-Orchestrator & SYN-TEX Filament Thread for Multi-Class Tool Chaining",

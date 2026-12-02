@@ -8,6 +8,8 @@ import re
 from typing import TYPE_CHECKING, Any
 
 from .models import BranchKind, FilamentBranch
+from .rust_core import has_cycle as rust_has_cycle
+from .rust_core import sanitize_mermaid_label
 
 if TYPE_CHECKING:
     from .models import UniversalNode
@@ -18,7 +20,7 @@ SAFE_ID_REGEX = re.compile(r"[^a-zA-Z0-9_]")
 class UniversalToolMesh:
     """Directed dependency graph spanning all 10 artifact and tool classes."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.nodes: dict[str, UniversalNode] = {}
         self.edges: list[dict[str, Any]] = []
 
@@ -54,25 +56,10 @@ class UniversalToolMesh:
         )
 
     def has_cycle(self) -> bool:
-        """Detect whether the directed mesh contains any cycles (infinite loop guard)."""
-        visited: dict[str, int] = {}  # 0: unvisited, 1: visiting, 2: visited
-
-        adj: dict[str, list[str]] = {nid: [] for nid in self.nodes}
-        for e in self.edges:
-            if e["source"] in adj:
-                adj[e["source"]].append(e["target"])
-
-        def dfs(u: str) -> bool:
-            visited[u] = 1
-            for v in adj.get(u, []):
-                if visited.get(v, 0) == 1:
-                    return True
-                if visited.get(v, 0) == 0 and dfs(v):
-                    return True
-            visited[u] = 2
-            return False
-
-        return any(visited.get(node_id, 0) == 0 and dfs(node_id) for node_id in self.nodes)
+        """Detect whether the directed mesh contains any cycles via iterative 3-color DFS."""
+        node_ids = list(self.nodes.keys())
+        edge_pairs = [(str(e["source"]), str(e["target"])) for e in self.edges]
+        return rust_has_cycle(node_ids, edge_pairs)
 
     def get_node(self, node_id: str) -> UniversalNode | None:
         return self.nodes.get(node_id)
@@ -80,10 +67,12 @@ class UniversalToolMesh:
     def get_neighbors(self, node_id: str, relation: str | None = None) -> list[UniversalNode]:
         targets = []
         for e in self.edges:
-            if e["source"] == node_id:
-                if relation is None or e["relation"] == relation:
-                    if e["target"] in self.nodes:
-                        targets.append(self.nodes[e["target"]])
+            if (
+                e["source"] == node_id
+                and (relation is None or e["relation"] == relation)
+                and e["target"] in self.nodes
+            ):
+                targets.append(self.nodes[e["target"]])
         return targets
 
     def get_branches(self, node_id: str) -> list[FilamentBranch]:
@@ -153,6 +142,7 @@ class UniversalToolMesh:
                         rationale="Parallel MCP execution capability",
                     )
                 )
+        branches.sort(key=lambda b: b.affinity, reverse=True)
         return branches
 
     def summary(self) -> dict[str, Any]:
@@ -171,7 +161,7 @@ class UniversalToolMesh:
         lines = ["```mermaid", "flowchart TD"]
         for n in self.nodes.values():
             safe_id = SAFE_ID_REGEX.sub("_", n.id)
-            clean_name = html.escape(n.name, quote=True).replace("[", "&#91;").replace("]", "&#93;")
+            clean_name = sanitize_mermaid_label(n.name)
             lines.append(f'    {safe_id}["[{n.kind.value.upper()}] {clean_name}"]')
         for e in self.edges:
             s_id = SAFE_ID_REGEX.sub("_", e["source"])

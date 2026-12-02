@@ -3,6 +3,7 @@
 import sys
 import time
 from pathlib import Path
+
 import pytest
 
 SRC_DIR = Path(__file__).resolve().parent.parent / "src"
@@ -11,10 +12,8 @@ if str(SRC_DIR) not in sys.path:
 
 from tool_chaining import (
     BranchKind,
-    FilamentBranch,
     FilamentSlidingWindow,
     NodeKind,
-    NodeStatus,
     SynTexFormatter,
     ToolChainOrchestrator,
     UniversalFilamentThread,
@@ -47,7 +46,7 @@ def test_02_sliding_window_levels():
     thread = UniversalFilamentThread(nodes, backward_levels=2, forward_levels=3)
 
     # Step at index 3
-    window, signal = thread.step(3)
+    window, _signal = thread.step(3)
     assert len(window.past) == 2
     assert window.past[0].id == "node_1"
     assert window.past[1].id == "node_2"

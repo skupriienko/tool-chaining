@@ -74,7 +74,7 @@ class UniversalNode:
     branches: list[FilamentBranch] = field(default_factory=list)
     metadata: dict[str, Any] = field(default_factory=dict)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         """Validate node invariants on initialization."""
         if not isinstance(self.id, str) or not self.id.strip():
             raise ValueError("Invalid node id: must be a non-empty string")
