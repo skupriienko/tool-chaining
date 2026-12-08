@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.1] - 2026-12-08
+
+### Added
+- Technical specification in `docs/spec.md` covering 10-class orchestration, iterative 3-color DFS, and sanitization invariants.
+
+### Changed
+- Updated `pyproject.toml` metadata, `README.md` architecture reference and maintainer section, and synchronized `1.0.1` across Python and Rust manifests.
+
 ## [1.0.0] - 2026.11.04.1
 
 ### Added

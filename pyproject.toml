@@ -4,13 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tool-chaining"
-version = "1.0.0"
-description = "Universal Meta-Orchestrator & SYN-TEX Filament Thread for Multi-Class Tool Chaining"
+version = "1.0.1"
+description = "Prevents disconnected multi-class agent workflows and RecursionError crashes on deep dependency graphs by coordinating 10 artifact classes along an ordered filament thread with iterative 3-color cycle detection in pure-safe Rust."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 keywords = [
