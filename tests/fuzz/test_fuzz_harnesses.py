@@ -5,10 +5,11 @@ from __future__ import annotations
 import os
 import sys
 
-import atheris
 import pytest
 
 from tool_chaining.rust_core import (
+
+atheris = pytest.importorskip("atheris")
     is_rust_available,
     sanitize_mermaid_label,
     sanitize_mermaid_label_fallback,
