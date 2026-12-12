@@ -18,3 +18,9 @@ rust/target/
 *.db
 *.sqlite
 *.sqlite3
+
+*$py.class
+target/
+htmlcov/
+.venv/
+venv/

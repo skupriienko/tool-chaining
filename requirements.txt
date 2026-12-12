@@ -1,1 +1,1 @@
-# Core runtime has zero external dependencies (pure stdlib)\n
+# Core runtime has zero external dependencies (pure stdlib)

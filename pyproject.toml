@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "tool-chaining"
-version = "1.0.1"
+version = "1.0.2"
 description = "Prevents disconnected multi-class agent workflows and RecursionError crashes on deep dependency graphs by coordinating 10 artifact classes along an ordered filament thread with iterative 3-color cycle detection in pure-safe Rust."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -39,9 +39,9 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.0.0",
-    "ruff>=0.1.0",
-    "mypy>=1.0.0"
+    "pytest>=8.0.0",
+    "ruff>=0.11.0",
+    "mypy>=1.14.0"
 ]
 
 [project.scripts]
