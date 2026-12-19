@@ -7,9 +7,9 @@ import sys
 
 import pytest
 
-from tool_chaining.rust_core import (
-
 atheris = pytest.importorskip("atheris")
+
+from tool_chaining.rust_core import (
     is_rust_available,
     sanitize_mermaid_label,
     sanitize_mermaid_label_fallback,

@@ -24,11 +24,15 @@ from tool_chaining import (
 
 def test_01_models_and_syntex_formatting():
     n_past = UniversalNode("doc/spec", NodeKind.DOC, "Spec", "Spec doc")
-    n_curr = UniversalNode("skill/scanner", NodeKind.SKILL, "Scanner", "Security scanner")
+    n_curr = UniversalNode(
+        "skill/scanner", NodeKind.SKILL, "Scanner", "Security scanner"
+    )
     n_next = UniversalNode("plugin/mcp", NodeKind.PLUGIN, "MCP", "MCP sub-loop")
 
     window = FilamentSlidingWindow(past=[n_past], current=n_curr, future=[n_next])
-    signal = SynTexFormatter.format_signal(window, token_saving_ratio=0.88, gate_status="OK")
+    signal = SynTexFormatter.format_signal(
+        window, token_saving_ratio=0.88, gate_status="OK"
+    )
 
     assert "[SYN-TEX::FILAMENT]" in signal
     assert "⟲[-1:DOC:doc/spec]" in signal
@@ -81,7 +85,9 @@ def test_04_stress_throughput():
     orch = ToolChainOrchestrator()
     t0 = time.time()
     for _ in range(500):
-        res = orch.execute_thread("Stress iteration", backward_levels=2, forward_levels=2)
+        res = orch.execute_thread(
+            "Stress iteration", backward_levels=2, forward_levels=2
+        )
         assert res["status"] == "SUCCESS"
     elapsed = time.time() - t0
     assert elapsed < 1.5, f"Stress test took too long: {elapsed:.2f}s"
@@ -92,10 +98,16 @@ def test_05_quipu_branched_filament():
     """Verify Incan Quipu pendant cords (similar, critique, probabilistic) in tool-chaining."""
     mesh = UniversalToolMesh()
     mesh.add_edge("skill/scanner", "oracle/pytest", relation="CRITIQUES", weight=1.0)
-    mesh.add_edge("skill/scanner", "plugin/mcp-chain", relation="COMPLEMENTS", weight=0.95)
+    mesh.add_edge(
+        "skill/scanner", "plugin/mcp-chain", relation="COMPLEMENTS", weight=0.95
+    )
 
-    n_curr = UniversalNode("skill/scanner", NodeKind.SKILL, "Scanner", "Security scanner")
-    thread = UniversalFilamentThread([n_curr], backward_levels=1, forward_levels=1, mesh=mesh)
+    n_curr = UniversalNode(
+        "skill/scanner", NodeKind.SKILL, "Scanner", "Security scanner"
+    )
+    thread = UniversalFilamentThread(
+        [n_curr], backward_levels=1, forward_levels=1, mesh=mesh
+    )
 
     window, signal = thread.step(0)
     assert len(window.active_branches) == 2
@@ -116,10 +128,14 @@ def test_06_security_hardening():
         UniversalNode("bad\0node", NodeKind.SKILL, "Bad", "Desc")
 
     with pytest.raises(ValueError):
-        UniversalNode("node_1", NodeKind.SKILL, "Bad", "Desc", capability_weight=float("nan"))
+        UniversalNode(
+            "node_1", NodeKind.SKILL, "Bad", "Desc", capability_weight=float("nan")
+        )
 
     with pytest.raises(ValueError):
-        UniversalNode("node_1", NodeKind.SKILL, "Bad", "Desc", capability_weight=float("inf"))
+        UniversalNode(
+            "node_1", NodeKind.SKILL, "Bad", "Desc", capability_weight=float("inf")
+        )
 
     # 2. Cycle detection guard
     mesh = UniversalToolMesh()
@@ -133,7 +149,9 @@ def test_06_security_hardening():
     assert mesh.has_cycle()
 
     # 3. Mermaid XSS / HTML sanitization
-    n_xss = UniversalNode("xss_node", NodeKind.DOC, '<script>alert("xss")</script>', "Desc")
+    n_xss = UniversalNode(
+        "xss_node", NodeKind.DOC, '<script>alert("xss")</script>', "Desc"
+    )
     mesh_xss = UniversalToolMesh()
     mesh_xss.add_node(n_xss)
     mermaid = mesh_xss.to_mermaid()

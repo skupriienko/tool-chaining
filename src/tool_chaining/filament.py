@@ -52,7 +52,9 @@ class UniversalFilamentThread:
         end_idx = min(len(self.nodes), current_index + 1 + self.forward_levels)
         future_nodes = self.nodes[current_index + 1 : end_idx]
 
-        window = FilamentSlidingWindow(past=past_nodes, current=current_node, future=future_nodes)
+        window = FilamentSlidingWindow(
+            past=past_nodes, current=current_node, future=future_nodes
+        )
         signal = SynTexFormatter.format_signal(
             window=window,
             token_saving_ratio=self.token_saving_ratio,

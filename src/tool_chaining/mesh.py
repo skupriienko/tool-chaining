@@ -40,7 +40,9 @@ class UniversalToolMesh:
         if not source_id or not target_id:
             raise ValueError("source_id and target_id must be non-empty")
         if not math.isfinite(weight) or weight < 0.0 or weight > 100.0:
-            raise ValueError("Invalid weight: must be a finite float between 0.0 and 100.0")
+            raise ValueError(
+                "Invalid weight: must be a finite float between 0.0 and 100.0"
+            )
 
         clean_rel = SAFE_ID_REGEX.sub("", relation.upper()) or "PIPES_TO"
         clean_rationale = "".join(ch for ch in rationale if ch >= " ")[:512]
@@ -64,7 +66,9 @@ class UniversalToolMesh:
     def get_node(self, node_id: str) -> UniversalNode | None:
         return self.nodes.get(node_id)
 
-    def get_neighbors(self, node_id: str, relation: str | None = None) -> list[UniversalNode]:
+    def get_neighbors(
+        self, node_id: str, relation: str | None = None
+    ) -> list[UniversalNode]:
         targets = []
         for e in self.edges:
             if (

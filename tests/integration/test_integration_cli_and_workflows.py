@@ -21,7 +21,18 @@ def _run_cli(args: list[str]) -> subprocess.CompletedProcess[str]:
 
 
 def test_cli_run_inspect_and_benchmark() -> None:
-    p_run = _run_cli(["run", "Audit module", "--intent", "refactoring", "--backward", "1", "--forward", "2"])
+    p_run = _run_cli(
+        [
+            "run",
+            "Audit module",
+            "--intent",
+            "refactoring",
+            "--backward",
+            "1",
+            "--forward",
+            "2",
+        ]
+    )
     assert p_run.returncode == 0
     data = json.loads(p_run.stdout)
     assert data["status"] == "SUCCESS"

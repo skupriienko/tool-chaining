@@ -79,11 +79,19 @@ class UniversalNode:
         if not isinstance(self.id, str) or not self.id.strip():
             raise ValueError("Invalid node id: must be a non-empty string")
         if "\0" in self.id or len(self.id) > 128:
-            raise ValueError("Security violation in node id: null byte or exceeds 128 characters")
+            raise ValueError(
+                "Security violation in node id: null byte or exceeds 128 characters"
+            )
         if not isinstance(self.name, str) or len(self.name) > 128:
             raise ValueError("Invalid node name: exceeds 128 characters")
-        if not math.isfinite(self.capability_weight) or self.capability_weight < 0.0 or self.capability_weight > 100.0:
-            raise ValueError("Invalid capability_weight: must be a finite float between 0.0 and 100.0")
+        if (
+            not math.isfinite(self.capability_weight)
+            or self.capability_weight < 0.0
+            or self.capability_weight > 100.0
+        ):
+            raise ValueError(
+                "Invalid capability_weight: must be a finite float between 0.0 and 100.0"
+            )
         if not math.isfinite(self.duration_ms) or self.duration_ms < 0.0:
             raise ValueError("Invalid duration_ms: must be a finite non-negative float")
 
@@ -170,7 +178,9 @@ class SynTexFormatter:
             branch_tokens = []
             for b in window.current.branches[:3]:
                 clean_b_id = _clean_token(b.node_id)
-                branch_tokens.append(f"⑂{b.kind.value[:3]}~{clean_b_id}({b.affinity:.1f})")
+                branch_tokens.append(
+                    f"⑂{b.kind.value[:3]}~{clean_b_id}({b.affinity:.1f})"
+                )
             parts.append(f"[{' '.join(branch_tokens)}]")
 
         # 3. Forward Nodes (Future)
@@ -179,7 +189,9 @@ class SynTexFormatter:
             future_strs = []
             for offset, n in enumerate(window.future, 1):
                 clean_f_id = _clean_token(n.id)
-                future_strs.append(f"◎[+{offset}:{n.kind.value[:3].upper()}:{clean_f_id}]")
+                future_strs.append(
+                    f"◎[+{offset}:{n.kind.value[:3].upper()}:{clean_f_id}]"
+                )
             parts.append(" > ".join(future_strs))
 
         # 4. Invariant Gate & Token Savings

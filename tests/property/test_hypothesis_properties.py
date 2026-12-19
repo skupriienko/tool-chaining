@@ -18,7 +18,10 @@ from tool_chaining.rust_core import (
 @given(
     n=st.integers(min_value=2, max_value=20),
     edges=st.lists(
-        st.tuples(st.integers(min_value=0, max_value=19), st.integers(min_value=0, max_value=19)),
+        st.tuples(
+            st.integers(min_value=0, max_value=19),
+            st.integers(min_value=0, max_value=19),
+        ),
         max_size=30,
     ),
 )

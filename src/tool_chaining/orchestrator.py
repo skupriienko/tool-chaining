@@ -24,12 +24,26 @@ class ToolChainOrchestrator:
         plan = []
         if intent == "refactoring":
             plan = [
-                UniversalNode("doc/spec", NodeKind.DOC, "Specification", "SDD Intent Spec", capability_weight=1.2),
                 UniversalNode(
-                    "skill/code-graph", NodeKind.SKILL, "Code Graph", "AST Impact Analysis", capability_weight=1.5
+                    "doc/spec",
+                    NodeKind.DOC,
+                    "Specification",
+                    "SDD Intent Spec",
+                    capability_weight=1.2,
                 ),
                 UniversalNode(
-                    "plugin/mcp-chain", NodeKind.PLUGIN, "MCP Sub-Loop", "Context-Mode Compute", capability_weight=2.0
+                    "skill/code-graph",
+                    NodeKind.SKILL,
+                    "Code Graph",
+                    "AST Impact Analysis",
+                    capability_weight=1.5,
+                ),
+                UniversalNode(
+                    "plugin/mcp-chain",
+                    NodeKind.PLUGIN,
+                    "MCP Sub-Loop",
+                    "Context-Mode Compute",
+                    capability_weight=2.0,
                 ),
                 UniversalNode(
                     "hook/guard",
@@ -50,15 +64,33 @@ class ToolChainOrchestrator:
             ]
         elif intent == "docs_sync":
             plan = [
-                UniversalNode("doc/readme", NodeKind.DOC, "README Spec", "Documentation Specs", capability_weight=1.0),
                 UniversalNode(
-                    "skill/ste-writer", NodeKind.SKILL, "STE Writer", "ASD-STE100 Linter", capability_weight=1.4
+                    "doc/readme",
+                    NodeKind.DOC,
+                    "README Spec",
+                    "Documentation Specs",
+                    capability_weight=1.0,
                 ),
                 UniversalNode(
-                    "plugin/mcp-chain", NodeKind.PLUGIN, "MCP Sub-Loop", "Docs Resolution", capability_weight=1.8
+                    "skill/ste-writer",
+                    NodeKind.SKILL,
+                    "STE Writer",
+                    "ASD-STE100 Linter",
+                    capability_weight=1.4,
                 ),
                 UniversalNode(
-                    "script/git-sync", NodeKind.SCRIPT, "Git Sync Script", "Repo Sync Check", capability_weight=1.2
+                    "plugin/mcp-chain",
+                    NodeKind.PLUGIN,
+                    "MCP Sub-Loop",
+                    "Docs Resolution",
+                    capability_weight=1.8,
+                ),
+                UniversalNode(
+                    "script/git-sync",
+                    NodeKind.SCRIPT,
+                    "Git Sync Script",
+                    "Repo Sync Check",
+                    capability_weight=1.2,
                 ),
             ]
         else:  # default full-stack investigation
@@ -70,7 +102,13 @@ class ToolChainOrchestrator:
                     "Conda Sandbox Env",
                     capability_weight=1.0,
                 ),
-                UniversalNode("doc/intent", NodeKind.DOC, "Task Intent", "Task Context Spec", capability_weight=1.1),
+                UniversalNode(
+                    "doc/intent",
+                    NodeKind.DOC,
+                    "Task Intent",
+                    "Task Context Spec",
+                    capability_weight=1.1,
+                ),
                 UniversalNode(
                     "skill/bounded-search",
                     NodeKind.SKILL,
@@ -79,7 +117,11 @@ class ToolChainOrchestrator:
                     capability_weight=1.6,
                 ),
                 UniversalNode(
-                    "plugin/mcp-chain", NodeKind.PLUGIN, "MCP Sub-Loop", "FSM Tool Mesh Sub-Loop", capability_weight=2.2
+                    "plugin/mcp-chain",
+                    NodeKind.PLUGIN,
+                    "MCP Sub-Loop",
+                    "FSM Tool Mesh Sub-Loop",
+                    capability_weight=2.2,
                 ),
                 UniversalNode(
                     "oracle/contracts",
@@ -142,8 +184,12 @@ class ToolChainOrchestrator:
             window, syntex_signal = filament.step(idx)
             current_n = nodes[idx]
 
-            step_summary = f"Executed {current_n.kind.value} node '{current_n.name}' cleanly"
-            filament.complete_step(idx, status=NodeStatus.EXECUTED, summary=step_summary, duration_ms=0.01)
+            step_summary = (
+                f"Executed {current_n.kind.value} node '{current_n.name}' cleanly"
+            )
+            filament.complete_step(
+                idx, status=NodeStatus.EXECUTED, summary=step_summary, duration_ms=0.01
+            )
 
             step_logs.append(
                 {

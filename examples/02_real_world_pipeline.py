@@ -24,7 +24,10 @@ def main() -> None:
     mesh.add_edge("skill/scan", "doc/spec", relation="COMPLEMENTS", weight=0.3)
 
     print("Has cycle:", mesh.has_cycle())
-    print("Sorted branches from skill/scan:", [b.to_dict() for b in mesh.get_branches("skill/scan")])
+    print(
+        "Sorted branches from skill/scan:",
+        [b.to_dict() for b in mesh.get_branches("skill/scan")],
+    )
 
     orch = ToolChainOrchestrator(mesh=mesh)
     res = orch.execute_thread("Verify mesh", plan=nodes)
