@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-chaining"
+version = "1.0.3"
+description = "Prevents disconnected multi-class agent workflows and RecursionError crashes on deep dependency graphs by coordinating 10 artifact classes along an ordered filament thread with iterative 3-color cycle detection in pure-safe Rust."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+keywords = [
+    "tool-chaining",
+    "meta-orchestrator",
+    "filament-thread",
+    "syn-tex",
+    "ai-agents",
+    "mcp",
+    "workflow-mesh",
+    "ai-native"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.11.0",
+    "mypy>=1.14.0",
+    "hypothesis>=6.100.0",
+]
+
+[project.scripts]
+tool-chain = "tool_chaining.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/tool-chaining"
+Repository = "https://github.com/skupriienko/tool-chaining.git"
+Issues = "https://github.com/skupriienko/tool-chaining/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-W error"
+markers = ["fuzz_long: long-running atheris fuzzing"]
+
+[tool.mutmut]
+paths_to_mutate = ["src/tool_chaining/mesh.py"]
+tests_dir = ["tests/"]
+also_copy = ["pyproject.toml", "README.md", "LICENSE", "NOTICE", "examples/", "src/tool_chaining/rust_core/", "src/tool_chaining/models.py"]
+pytest_add_cli_args = ["-p", "no:randomly", "-p", "no:cacheprovider"]
+pytest_add_cli_args_test_selection = ["-m", "not fuzz_long", "--ignore=tests/fuzz", "--ignore=tests/property", "--ignore=tests/integration", "--ignore=tests/test_stress.py"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "PT018"]
